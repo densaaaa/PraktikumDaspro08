@@ -4,6 +4,7 @@ package Jobsheet12;
 import java.util.Scanner;
 
 public class Kafe08 {
+
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
@@ -26,6 +27,14 @@ public class Kafe08 {
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
 
+    public static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = { 15000, 20000, 22000, 12000, 10000, 18000 };
+
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+
+        return hargaTotal;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -41,6 +50,16 @@ public class Kafe08 {
         int jam = sc.nextInt();
 
         Menu(nama, isMember, jam);
+
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = sc.nextInt();
+
+        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+
+        System.out.println("\nTotal harga untuk pesanan Anda: Rp " + totalBayar);
 
         sc.close();
     }
