@@ -35,6 +35,24 @@ public class Kafe08 {
         return hargaTotal;
     }
 
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskon = 0;
+
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskon = total * 50 / 100;
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            diskon = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            diskon += total * 10 / 100;
+        }
+
+        return diskon;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -49,6 +67,8 @@ public class Kafe08 {
         System.out.print("Masukkan jam kunjung (0-23): ");
         int jam = sc.nextInt();
 
+        sc.nextLine();
+
         Menu(nama, isMember, jam);
 
         System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
@@ -57,9 +77,22 @@ public class Kafe08 {
         System.out.print("Masukkan jumlah item yang ingin dipesan: ");
         int banyakItem = sc.nextInt();
 
+        sc.nextLine();
+
         int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
 
-        System.out.println("\nTotal harga untuk pesanan Anda: Rp " + totalBayar);
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = sc.nextLine();
+
+        int besarDiskon = hitungDiskon(totalBayar, kodePromo, isMember);
+
+        int totalAkhir = totalBayar - besarDiskon;
+
+        System.out.println("\n===== RINCIAN PEMBAYARAN =====");
+        System.out.println("Total harga       : Rp " + totalBayar);
+        System.out.println("Besar diskon      : Rp " + besarDiskon);
+        System.out.println("Total yang dibayar: Rp " + totalAkhir);
+        System.out.println("==============================");
 
         sc.close();
     }
