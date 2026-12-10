@@ -1,6 +1,8 @@
 
 package Jobsheet12;
 
+import java.util.Scanner;
+
 public class Kafe08 {
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
@@ -25,6 +27,21 @@ public class Kafe08 {
     }
 
     public static void main(String[] args) {
-        Menu("Andi", true, 15);
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Masukkan nama pelanggan: ");
+        String nama = sc.nextLine();
+
+        System.out.print("Apakah Anda member? (y/n): ");
+        String statusMember = sc.nextLine();
+
+        boolean isMember = statusMember.equalsIgnoreCase("y");
+
+        System.out.print("Masukkan jam kunjung (0-23): ");
+        int jam = sc.nextInt();
+
+        Menu(nama, isMember, jam);
+
+        sc.close();
     }
 }
