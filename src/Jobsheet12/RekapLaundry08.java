@@ -4,34 +4,41 @@ import java.util.Scanner;
 
 public class RekapLaundry08 {
 
-    static String[] namaLayanan = { "Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express" };
-    static int[] hargaPerKg = { 6000, 8000, 5000, 12000 };
-    static String[] namaHari = { "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu" };
+    public static void inputMasterLayanan(Scanner input, String[] namaLayanan, int[] hargaPerKg) {
+        System.out.println("\n=== INPUT DATA MASTER LAYANAN ===");
+        for (int i = 0; i < namaLayanan.length; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + " : ");
+            namaLayanan[i] = input.nextLine();
+            System.out.print("Harga per kg (" + namaLayanan[i] + ") : ");
+            hargaPerKg[i] = input.nextInt();
+            input.nextLine();
+        }
+    }
 
-    public static void inputData(int[][] data) {
-        Scanner input = new Scanner(System.in);
-        System.out.println("=== INPUT DATA BERAT CUCIAN (KG) ===");
+    public static void inputData(Scanner input, int[][] data, String[] namaLayanan, int[] hargaPerKg) {
+        System.out.println("\n=== INPUT DATA BERAT CUCIAN (KG) ===");
         for (int i = 0; i < data.length; i++) {
             System.out.println("Layanan: " + namaLayanan[i] + " (Rp" + hargaPerKg[i] + "/kg)");
             for (int j = 0; j < data[i].length; j++) {
-                System.out.print("  Hari " + namaHari[j] + " : ");
+                System.out.print("  Hari ke-" + (j + 1) + " : ");
                 data[i][j] = input.nextInt();
             }
         }
     }
 
-    public static void tampilTabel(int[][] data) {
+    public static void tampilTabel(int[][] data, String[] namaLayanan, int[] hargaPerKg) {
+        int jumlahHari = data[0].length;
         System.out.println("\n=======================================================================================");
-        System.out.printf("%-15s %-12s", "Layanan", "Harga/kg");
-        for (String hari : namaHari) {
-            System.out.printf("%-9s", hari);
+        System.out.printf("%-18s %-14s", "Layanan", "Harga/kg");
+        for (int j = 0; j < jumlahHari; j++) {
+            System.out.printf("%-12s", "Hari ke-" + (j + 1));
         }
         System.out.println("\n---------------------------------------------------------------------------------------");
 
         for (int i = 0; i < data.length; i++) {
-            System.out.printf("%-15s Rp%,-9d", namaLayanan[i], hargaPerKg[i]);
+            System.out.printf("%-18s Rp%,-11d", namaLayanan[i], hargaPerKg[i]);
             for (int j = 0; j < data[i].length; j++) {
-                System.out.printf("%-9d", data[i][j]);
+                System.out.printf("%-12d", data[i][j]);
             }
             System.out.println();
         }
@@ -46,7 +53,7 @@ public class RekapLaundry08 {
         return total;
     }
 
-    public static void tampilLayananTertinggi(int[][] data) {
+    public static void tampilLayananTertinggi(int[][] data, String[] namaLayanan) {
         int idxMax = 0;
         int beratMax = totalPerLayanan(data, 0);
 
@@ -84,30 +91,46 @@ public class RekapLaundry08 {
         return idxHariMax;
     }
 
-    public static void tampilPendapatan(int[][] data) {
+    public static void tampilPendapatan(int[][] data, String[] namaLayanan, int[] hargaPerKg) {
         long totalPendapatanSemua = 0;
+        int jumlahHari = data[0].length;
 
-        System.out.println("\n=== REKAP PENDAPATAN SELAMA 6 HARI ===");
+        System.out.println("\n=== REKAP PENDAPATAN SELAMA " + jumlahHari + " HARI ===");
         for (int i = 0; i < data.length; i++) {
             int totalBerat = totalPerLayanan(data, i);
             long pendapatanLayanan = (long) totalBerat * hargaPerKg[i];
             totalPendapatanSemua += pendapatanLayanan;
 
-            System.out.printf("%-15s : %3d kg x Rp%,6d = Rp%,10d\n", namaLayanan[i], totalBerat, hargaPerKg[i],
+            System.out.printf("%-18s : %3d kg x Rp%,7d = Rp%,11d\n", namaLayanan[i], totalBerat, hargaPerKg[i],
                     pendapatanLayanan);
         }
-        System.out.println("--------------------------------------------------------");
-        System.out.printf("Total Pendapatan Keseluruhan     : Rp%,10d\n", totalPendapatanSemua);
+        System.out.println("-----------------------------------------------------------");
+        System.out.printf("Total Pendapatan Keseluruhan        : Rp%,11d\n", totalPendapatanSemua);
     }
 
     public static void main(String[] args) {
-        int[][] dataCucian = new int[4][6];
+        Scanner input = new Scanner(System.in);
 
-        inputData(dataCucian);
+        System.out.print("Masukkan jumlah layanan : ");
+        int jumlahLayanan = input.nextInt();
+        System.out.print("Masukkan jumlah hari    : ");
+        int jumlahHari = input.nextInt();
+        input.nextLine();
 
-        tampilTabel(dataCucian);
+        if (jumlahLayanan <= 0 || jumlahHari <= 0) {
+            System.out.println("Jumlah layanan dan jumlah hari harus lebih dari 0.");
+            input.close();
+            return;
+        }
 
-        tampilLayananTertinggi(dataCucian);
+        String[] namaLayanan = new String[jumlahLayanan];
+        int[] hargaPerKg = new int[jumlahLayanan];
+        int[][] dataCucian = new int[jumlahLayanan][jumlahHari];
+
+        inputMasterLayanan(input, namaLayanan, hargaPerKg);
+        inputData(input, dataCucian, namaLayanan, hargaPerKg);
+        tampilTabel(dataCucian, namaLayanan, hargaPerKg);
+        tampilLayananTertinggi(dataCucian, namaLayanan);
 
         int idxSibuk = hariTersibuk(dataCucian);
         int totalBeratHariSibuk = 0;
@@ -115,9 +138,11 @@ public class RekapLaundry08 {
             totalBeratHariSibuk += dataCucian[i][idxSibuk];
         }
         System.out.println("\n=== HARI TERSIBUK ===");
-        System.out.println("Hari Tersibuk : " + namaHari[idxSibuk] + " (indeks " + idxSibuk + ") dengan total "
+        System.out.println("Hari Tersibuk : Hari ke-" + (idxSibuk + 1) + " (indeks " + idxSibuk + ") dengan total "
                 + totalBeratHariSibuk + " kg");
 
-        tampilPendapatan(dataCucian);
+        tampilPendapatan(dataCucian, namaLayanan, hargaPerKg);
+
+        input.close();
     }
 }
